@@ -1,0 +1,67 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}คลิปขั้นตอนการทำงาน - ST Print{% endblock %}
+
+{% block content %}
+<style>
+    .white-text {
+        color: white;
+        text-align: center;
+    }
+    .video-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 15px;
+        background: #000;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+    video {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+</style>
+
+<div id="index_banner" class="banner-vertical-center-index container-fluid pt-5">
+    <div class="w-100 bg-primary py-3">
+        <div class="container">
+            <div class="row pt-2">
+                <div class="col-12 d-flex justify-content-center align-items-center">
+                    <h4 class="white-text">คลิปขั้นตอนการทำงานสินค้า</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container py-5">
+        {% if videos %}
+            {% for video in videos %}
+            <div class="row mb-5 text-center">
+                <div class="col-12">
+                    <h4 class="mb-3">{{ video.title }}</h4>
+                    <div class="video-container shadow-lg">
+                        <video controls>
+                            <source src="{{ video.video_file.url }}" type="video/mp4">
+                            เบราว์เซอร์ของคุณไม่รองรับการเล่นวิดีโอ
+                        </video>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="row text-center">
+                <div class="col-12">
+                    <h4 class="mb-3">ฉลากสินค้า (ตัวอย่าง)</h4>
+                    <div class="video-container">
+                        <video controls>
+                            <source src="{% static 'vdo/คลิปฉลากสินค้า.mp4' %}" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

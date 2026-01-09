@@ -1,0 +1,114 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}ผลงานสินค้า - ST Print{% endblock %}
+
+{% block content %}
+<div id="index_banner" class="banner-vertical-center-index container-fluid pt-5">
+    <div class="w-100 bg-primary py-3">
+        <div class="container">
+            <div class="row pt-2">
+                <div class="col-12 d-flex justify-content-center align-items-center">
+                    <h4 class="text-white text-center">ผลงานสินค้า</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="image-gallery">
+    <div class="container text-center py-5">
+        <div class="row">
+            {% if works %}
+                {% for work in works %}
+                <div class="col-md-4 col-6 mb-5">
+                    <div class="image-card">
+                        <div class="image-label"><h4>{{ work.title }}</h4></div>
+                        
+                        {% with first_image=work.images.all.0 %}
+                        <a data-fslightbox="gallery-{{ work.id }}" 
+                           href="{% if first_image %}{{ first_image.image.url }}{% else %}{% static 'image/default.jpg' %}{% endif %}">
+                            <img class="auto-slide" 
+                                 src="{% if first_image %}{{ first_image.image.url }}{% else %}{% static 'image/default.jpg' %}{% endif %}" 
+                                 alt="{{ work.title }}"
+                                 data-images='[{% for img in work.images.all %}"{{ img.image.url }}"{% if not forloop.last %},{% endif %}{% endfor %}]'>
+                        </a>
+                        {% endwith %}
+
+                        {% for img in work.images.all %}
+                            {% if not forloop.first %}
+                            <a data-fslightbox="gallery-{{ work.id }}" href="{{ img.image.url }}" style="display:none;"></a>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="image-buttons mt-3">
+                        <button class="btn-icon" data-id="{{ work.id }}" onclick="openGallery(this.dataset.id)">
+                            <img src="{% static 'image/photo1.png' %}" alt="Photos">
+                        </button>
+
+                        {% if work.videos.exists %}
+                        <a href="{% url 'vdo' %}?category_id={{ work.id }}">
+                            <button class="btn-icon">
+                                <img src="{% static 'image/movie1.png' %}" alt="VDO">
+                            </button>
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12 text-center py-5">
+                    <p class="text-muted">ยังไม่มีข้อมูลผลงานในระบบ</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fslightbox/3.4.1/index.min.js"></script>
+
+<script>
+    // ฟังก์ชันเปิด Lightbox ที่ปลอดภัยจาก Error Identifier
+    function openGallery(workId) {
+        const target = document.querySelector('a[data-fslightbox="gallery-' + workId + '"]');
+        if (target) {
+            target.click();
+        }
+    }
+
+    // ระบบ Auto Slide
+    function startImageSlideshow() {
+        document.querySelectorAll('.auto-slide').forEach(img => {
+            const dataStr = img.getAttribute('data-images');
+            if (dataStr) {
+                try {
+                    const images = JSON.parse(dataStr);
+                    if (images.length > 1) {
+                        let index = 0;
+                        setInterval(() => {
+                            index = (index + 1) % images.length;
+                            img.style.opacity = '0.5';
+                            setTimeout(() => {
+                                img.src = images[index];
+                                // อัปเดตลิงก์รูปใหญ่ใน Lightbox
+                                if (img.parentElement && img.parentElement.tagName === 'A') {
+                                    img.parentElement.href = images[index];
+                                    if (typeof refreshFsLightbox === 'function') refreshFsLightbox();
+                                }
+                                img.style.opacity = '1';
+                            }, 300);
+                        }, 5000);
+                    }
+                } catch (e) {
+                    console.error("JSON Parse Error", e);
+                }
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', startImageSlideshow);
+</script>
+{% endblock %}

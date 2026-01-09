@@ -1,0 +1,58 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}ราคาสินค้า - ST Print{% endblock %}
+
+{% block content %}
+<div id="index_banner" class="banner-vertical-center-index container-fluid pt-5">
+    <div class="w-100 bg-primary py-3">
+        <div class="container">
+            <div class="row pt-2">
+                <div class="col-12 d-flex justify-content-center align-items-center" style="height: 100%;">
+                    <style>
+                        .white-text {
+                            color: white;
+                            text-align: center;
+                        }
+                    </style>
+                    <h4 class="white-text">ราคาสินค้า</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid p-0">
+        {% if price_images %}
+            {% for item in price_images %}
+                <div class="price-item mb-2">
+                    <img src="{{ item.image.url }}" class="img-fluid w-100" alt="{{ item.title }}" />
+                </div>
+            {% endfor %}
+        {% else %}
+            <img src="{% static 'image/PP.png' %}" class="img-fluid w-100" alt="PP Price" />
+            <img src="{% static 'image/PVC.png' %}" class="img-fluid w-100" alt="PVC Price" />
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.min.js"></script>
+<script>
+    $(window).on('load', function () {
+        var $projects = $('.projects').isotope({
+            itemSelector: '.project',
+            layoutMode: 'fitRows'
+        });
+        $(".filter-btn").click(function () {
+            var data_filter = $(this).attr("data-filter");
+            $projects.isotope({
+                filter: data_filter
+            });
+            $(".filter-btn").removeClass("active shadow");
+            $(this).addClass("active shadow");
+            return false;
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,311 @@
+@charset "utf-8";
+/* CSS Document - ST Print Original Style (Fixed) */
+
+/* General Styles */
+body {
+  font-family: "Anuphan", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.5;
+  /* ปรับจาก 0.6 เป็น 1.5 เพื่อไม่ให้ตัวหนังสือทับกัน */
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* ป้องกันหน้าจอเลื่อนซ้ายขวา */
+}
+
+.content {
+  flex: 1;
+}
+
+/* Image Section */
+.image-section {
+  width: 100%;
+  height: auto;
+  max-height: 600px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f8f9fa;
+}
+
+.image-section img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Navbar */
+.navbar {
+  background-color: #ffc107 !important;
+  /* บังคับสีเหลืองแบบเดิม */
+}
+
+.navbar-brand img {
+  max-height: 77px;
+}
+
+.nav-link {
+  color: black !important;
+  font-weight: 500;
+  text-decoration: none;
+  margin: 0 15px;
+}
+
+.nav-link:hover {
+  color: white !important;
+}
+
+.navbar-nav .nav-item .nav-link.active {
+  color: #0046B5 !important;
+  font-weight: bold;
+}
+
+/* Steps Section */
+.steps-section {
+  background-color: #0046B5;
+  padding: 50px 0;
+}
+
+.steps-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.step-card {
+  background-color: #fff;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  width: 180px;
+  transition: transform 0.3s ease;
+}
+
+.step-card img {
+  max-width: 80%;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+.step-card:hover {
+  transform: translateY(-5px);
+}
+
+.step-card:hover img {
+  transform: scale(1.1);
+}
+
+.step-card h5 {
+  margin-top: 10px;
+  font-size: 16px;
+  color: #333;
+}
+
+/* Footer */
+.footer {
+  background-color: #222;
+  color: #fff;
+  padding: 20px 0;
+  width: 100%;
+  text-align: center;
+  margin-top: auto;
+}
+
+/* Slides Wrapper */
+.slideshow-container {
+  width: 100%;
+  max-height: 600px;
+  overflow: hidden;
+  position: relative;
+}
+
+.slides {
+  display: flex;
+  width: 100%;
+}
+
+.slide_content {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.slide_content img {
+  width: 100%;
+  object-fit: cover;
+}
+
+/* Contact Section (หน้าแรก) */
+.contact {
+  padding: 40px 0;
+}
+
+.contact .col-md-3 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.contact .col-md-3 img {
+  width: 60px;
+  /* ปรับขนาดไอคอนให้พอดี */
+  height: auto;
+  margin-bottom: 15px;
+}
+
+/* Service Section */
+.services .service-card {
+  text-align: center;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.services .service-card img {
+  width: 80px;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+/* Image Gallery (หน้าผลงาน) */
+.image-gallery .image-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  /* ป้องกันภาพเบี้ยว โดยล็อคสัดส่วน 1:1 */
+  object-fit: contain;
+  /* โชว์รูปเต็มใบ ไม่โดนตัด */
+  border-radius: 15px;
+  background-color: #f9f9f9;
+  transition: transform 0.3s ease;
+}
+
+.image-label {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.btn-icon {
+  background-color: #FFC107;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 8px;
+  margin: 5px;
+  transition: opacity 0.3s ease;
+}
+
+.btn-icon img {
+  width: 40px;
+  /* ปรับขนาดให้พอดีหน้าจอ */
+  height: 40px;
+}
+
+/* Before Footer (จุดที่เคยมีปัญหาเรื่องขนาดไม่หด) */
+.before-footer {
+  width: 100%;
+  min-height: 450px;
+  /* เปลี่ยนจาก height คงที่ เป็น min-height */
+  position: relative;
+  background-image: url('../image/background.png');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  /* จัดกึ่งกลางแนวตั้ง */
+}
+
+.text-container {
+  /* เปลี่ยนจาก position: absolute เป็นการใช้ margin เพื่อให้หดตามหน้าจอได้ */
+  margin-left: 10%;
+  color: black;
+  font-size: 24px;
+  line-height: 1.6;
+  background: rgba(255, 255, 255, 0.8);
+  /* เพิ่มพื้นหลังจางๆ เพื่อให้อ่านง่าย */
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.text-container p {
+  margin: 10px 0;
+}
+
+.text-container img {
+  width: 25px;
+  height: auto;
+  margin-right: 10px;
+}
+
+/* Video Container */
+.video-container {
+  width: 100%;
+  max-width: 800px;
+  margin: 20px auto;
+  background: #000;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.video-container video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Popup Overlay */
+.popup-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-content {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+}
+
+/* Responsive Adjustments (ทำให้ทุกส่วนหดตามมือถือ) */
+@media (max-width: 768px) {
+  .text-container {
+    font-size: 18px;
+    margin: 0 auto;
+    width: 90%;
+    text-align: center;
+  }
+
+  .step-card {
+    width: 140px;
+  }
+
+  .before-footer {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn-icon img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .navbar-brand img {
+    max-height: 50px;
+  }
+}

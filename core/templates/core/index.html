@@ -1,0 +1,110 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="slideshow-container">
+  <div class="slides">
+    {% if banners %}
+        {% for banner in banners %}
+        <div class="slide_content">
+          <h1 class="show">
+              <img src="{{ banner.image.url }}" alt="{{ banner.title }}">
+          </h1>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="slide_content"><h1 class="show"><img src="{% static 'image/Example1.png' %}" alt="Image 1"></h1></div>
+        <div class="slide_content"><h1 class="show"><img src="{% static 'image/Example1-1.png' %}" alt="Image 2"></h1></div>
+    {% endif %}
+  </div>
+</div>
+
+<section class="contact">
+  <div class="container text-center py-5">
+    <h2>ติดต่อเรา</h2>
+    <div class="row mt-5">
+      <div class="col-md-3 col-6">
+        <img src="{% static 'image/facebook_2175193.png' %}" alt="Facebook" class="icon1">
+        <p><h4>ST Print</h4></p>
+      </div>
+      <div class="col-md-3 col-6">
+        <img src="{% static 'image/email_3178158.png' %}" alt="Email" class="icon2">
+        <p><h4>stprint68@hotmail.com</h4></p>
+      </div>
+      <div class="col-md-3 col-6">
+        <img src="{% static 'image/phone-call_455705.png' %}" alt="Phone" class="icon3">
+        <p><h4>083 539 6688</h4></p>
+      </div>
+      <div class="col-md-3 col-6">
+        <img src="{% static 'image/line_3669731.png' %}" alt="Line" class="icon4">
+        <p><h4>@meawstprint</h4></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services">
+  <div class="container text-center py-5">
+    <h2>บริการของเรา</h2>
+    <div class="row mt-5">
+      <div class="col-md-4 mb-4">
+        <div class="service-card">
+          <img src="{% static 'image/chat_589723.png' %}" alt="Online Order Service"><br>
+          <p><h4>สั่งผ่านออนไลน์</h4></p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="service-card">
+          <img src="{% static 'image/notes_768818.png' %}" alt="Consultation Service">
+          <p><h4>แนะนำให้คำปรึกษา</h4></p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="service-card">
+          <img src="{% static 'image/time_1267772.png' %}" alt="Fast Service">
+          <p><h4>รวดเร็ว ทันใจ</h4></p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="service-card">
+          <img src="{% static 'image/store_17745331.png' %}" alt="Fast Service">
+          <p><h4>มีหน้าร้าน</h4></p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="service-card">
+          <img src="{% static 'image/best-product_12177409.png' %}" alt="Fast Service">
+          <p><h4>ใช้สินค้าคุณภาพดี</h4></p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="service-card">
+          <img src="{% static 'image/earnings_17980917.png' %}" alt="Fast Service">
+          <p><h4>ราคาประหยัด</h4></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const slides = document.querySelectorAll('.slide_content');
+    let currentIndex = 0;
+
+    if (slides.length > 0) {
+        slides.forEach((slide) => { slide.style.display = 'none'; });
+        slides[currentIndex].style.display = 'block';
+
+        function changeSlide() {
+          slides[currentIndex].style.display = 'none';
+          currentIndex = (currentIndex + 1) % slides.length;
+          slides[currentIndex].style.display = 'block';
+        }
+        setInterval(changeSlide, 5000);
+    }
+  });
+</script>
+{% endblock %}

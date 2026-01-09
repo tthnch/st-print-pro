@@ -1,0 +1,108 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}ขั้นตอนการทำงาน - ST Print{% endblock %}
+
+{% block content %}
+<br><br>
+
+<div class="steps-section">
+  <div class="container">
+    <h4 class="text-white text-center">ขั้นตอนการทำงาน</h4>
+    <div class="steps-container mt-4">
+      <div class="step-card" onclick="showPopup('ติดต่อสอบถาม')">
+        <a href="https://www.facebook.com/stprint123?locale=th_TH" target="_blank">
+          <img src="{% static 'image/chat_call.png' %}" class="img-fluid" alt="ติดต่อสอบถาม">
+        </a>
+        <h5>ติดต่อสอบถาม</h5>
+      </div>
+
+      <div class="step-card" onclick="showPopup('ชำระเงิน')">
+        <img src="{% static 'image/pay_625548.png' %}" class="img-fluid" alt="ชำระเงิน">
+        <h5>ชำระเงิน</h5>
+      </div>
+
+      <div class="step-card" onclick="showPopup('ออกแบบ')">
+        <img src="{% static 'image/design_3449703.png' %}" class="img-fluid" alt="ออกแบบ">
+        <h5>ออกแบบ</h5>
+      </div>
+
+      <div class="step-card" onclick="showPopup('ผลิตงาน')">
+        <img src="{% static 'image/printer_9390585.png' %}" class="img-fluid" alt="ผลิตงาน">
+        <h5>ผลิตงาน</h5>
+      </div>
+
+      <div class="step-card" onclick="showPopup('จัดส่งสินค้า')">
+        <img src="{% static 'image/delivery-truck_9356923.png' %}" class="img-fluid" alt="จัดส่งสินค้า">
+        <h5>จัดส่งสินค้า</h5>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="display-area" class="text-center mt-4 container"></div>
+
+<div id="popup" class="popup-overlay" onclick="closePopup()">
+  <div class="popup-content" onclick="event.stopPropagation()">
+    <h4 id="popup-text"></h4>
+    <button class="btn btn-dark mt-3" onclick="closePopup()">ปิด</button>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  function showPopup(stepName) {
+    // ถ้ากด "ติดต่อสอบถาม" ไม่ต้องทำอะไร (เพราะมีลิงก์ <a> ครอบอยู่แล้ว)
+    if (stepName === 'ติดต่อสอบถาม') return;
+
+    let displayText = "";
+    const qrCodePath = "{% static 'image/qrcode.png' %}";
+
+    // กำหนดข้อความสำหรับแต่ละขั้นตอน
+    if (stepName === 'ชำระเงิน') {
+      displayText = `
+        <h4>ชำระเงิน</h4>
+        <img src="${qrCodePath}" alt="ชำระเงิน" style="width:250px; height:auto;" class="my-3 shadow-sm rounded">
+        <p class="mb-1"><b>เลขบัญชี: 123-456-7890</b></p>
+        <br>
+        <p class="text-muted">กรุณาชำระเงินตามเลขบัญชีที่แสดง</p>
+      `;
+    } else if (stepName === 'ออกแบบ') {
+      displayText = `
+        <h4>ออกแบบ</h4>
+        <div class="py-3">
+          <p>ในส่วนของขั้นตอนการออกแบบนั้นจะเป็นช่วงที่ช่างได้ทำการออกแบบดีไซน์</p>
+          <p>ตามที่ลูกค้าได้ทำการส่งข้อมูลผ่านแอดมิน</p>
+        </div>
+      `;
+    } else if (stepName === 'ผลิตงาน') {
+      displayText = `
+        <h4>ผลิตงาน</h4>
+        <div class="py-3">
+          <p>ขั้นตอนผลิตงาน จะเป็นช่วงที่งานของลูกค้าได้คอนเฟิร์มสินค้าแล้ว</p>
+          <p>ทางร้านจะทำการผลิตผลงานออกมา</p>
+        </div>
+      `;
+    } else if (stepName === 'จัดส่งสินค้า') {
+      displayText = `
+        <h4>จัดส่งสินค้า</h4>
+        <div class="py-3">
+          <p>ขั้นตอนการจัดส่งสินค้า เป็นขั้นตอนสุดท้ายของการทำงาน</p>
+          <p>โดยทางร้านจะทำการส่งสินค้าตามที่ลูกค้าระบุที่อยู่เอาไว้</p>
+        </div>
+      `;
+    }
+
+    // แสดงข้อความที่พื้นที่ด้านล่าง
+    document.getElementById('display-area').innerHTML = displayText;
+    
+    // เลื่อนหน้าจอลงมาที่พื้นที่แสดงผล (Optional)
+    document.getElementById('display-area').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function closePopup() {
+    document.getElementById('popup').style.display = 'none';
+  }
+</script>
+{% endblock %}
